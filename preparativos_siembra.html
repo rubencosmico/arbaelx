@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía del Voluntario: Siembra ARBA Elx</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0fdf4;
+            color: #1e293b;
+        }
+
+        /* Chart Container Styling */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 250px;
+            max-height: 350px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+        }
+
+        .phase-card {
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .phase-card:hover {
+            border-color: #059669;
+            background-color: #ecfdf5;
+        }
+
+        .step-number {
+            background-color: #059669;
+            color: white;
+            width: 2rem;
+            height: 2rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #86efac;
+            border-radius: 4px;
+        }
+    </style>
+    <!-- Chosen Palette: "Vibrant Nature" - Emerald (#059669), Sky (#0ea5e9), Amber (#d97706) -->
+</head>
+
+<body class="bg-emerald-50/30">
+
+    <!-- Navbar -->
+    <nav class="bg-emerald-700 text-white p-4 sticky top-0 z-50 shadow-lg backdrop-blur-sm bg-opacity-90">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-lg md:text-2xl font-bold">🌱 ARBA Elx | <span class="font-normal text-emerald-100">Guía de
+                    Siembra</span></h1>
+            <div
+                class="text-xs md:text-sm bg-emerald-900 px-3 py-1 rounded-full text-emerald-100 border border-emerald-500">
+                🌧️ 50L Acumulados
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8 max-w-5xl">
+
+        <!-- INTRO: The Opportunity -->
+        <section class="mb-12 text-center animate-fade-in-up">
+            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-800 mb-4 tracking-tight">¡Es el momento!</h2>
+            <p class="text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                La lluvia nos ha regalado la oportunidad perfecta. Vamos a preparar nuestras semillas en casa para
+                sembrarlas el sábado.
+                El objetivo es <strong>"despertarlas"</strong> (Fase 2) sin que lleguen a sacar la raíz en casa.
+            </p>
+        </section>
+
+        <!-- SECTION 1: THE SCIENCE (SIMPLIFIED) -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <span class="text-3xl mr-3">🧬</span>
+                <h3 class="text-2xl font-bold text-slate-800">El Ciclo de la Semilla</h3>
+            </div>
+
+            <!-- Phase Cards (Educational) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+
+                <!-- Phase 1 -->
+                <div class="card phase-card bg-blue-50 text-center relative overflow-hidden">
+                    <div class="text-5xl mb-4">💧</div>
+                    <h4 class="text-xl font-bold text-blue-800 mb-2">Fase 1: "Bebiendo"</h4>
+                    <p class="text-sm text-slate-600">La semilla absorbe agua y se hincha como una esponja.</p>
+                    <div class="mt-4 text-xs font-bold text-blue-500 uppercase tracking-wide">Estado: Inactiva</div>
+                </div>
+
+                <!-- Phase 2 (TARGET) -->
+                <div
+                    class="card phase-card bg-emerald-100 border-2 border-emerald-500 text-center transform scale-105 shadow-xl relative z-10">
+                    <div
+                        class="absolute top-0 right-0 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">
+                        ¡META!</div>
+                    <div class="text-5xl mb-4">⚡</div>
+                    <h4 class="text-xl font-bold text-emerald-900 mb-2">Fase 2: "Despertando"</h4>
+                    <p class="text-sm text-slate-700 font-medium">La maquinaria interna arranca. Está viva y activa,
+                        pero <strong>aún no tiene raíz</strong>.</p>
+                    <div class="mt-4 text-xs font-bold text-emerald-700 uppercase tracking-wide">Estado: Ideal para
+                        Sembrar</div>
+                </div>
+
+                <!-- Phase 3 (DANGER) -->
+                <div class="card phase-card bg-red-50 text-center opacity-90">
+                    <div class="text-5xl mb-4">🌱</div>
+                    <h4 class="text-xl font-bold text-red-800 mb-2">Fase 3: "Naciendo"</h4>
+                    <p class="text-sm text-slate-600">Sale la raíz blanca. ¡Cuidado! Es muy frágil y se rompe al
+                        tocarla.</p>
+                    <div class="mt-4 text-xs font-bold text-red-500 uppercase tracking-wide">Estado: Riesgo de Rotura
+                    </div>
+                </div>
+            </div>
+
+            <!-- Germination Chart -->
+            <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-100">
+                <h4 class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 text-center">Gráfico de
+                    Actividad</h4>
+                <div class="chart-container">
+                    <canvas id="germinationChart"></canvas>
+                </div>
+                <p class="text-xs text-center text-slate-400 mt-2">Buscamos el punto justo antes de las 24 horas.</p>
+            </div>
+        </section>
+
+        <!-- SECTION 2: PROTOCOLS -->
+        <section class="mb-16">
+            <div class="flex items-center justify-between mb-6">
+                <div class="flex items-center">
+                    <span class="text-3xl mr-3">🥣</span>
+                    <h3 class="text-2xl font-bold text-slate-800">Recetas Caseras</h3>
+                </div>
+                <!-- Toggle -->
+                <div class="flex bg-slate-200 p-1 rounded-lg">
+                    <button onclick="showProtocol('algarrobo')" id="btn-algarrobo"
+                        class="px-4 py-1 rounded-md text-sm font-bold bg-white text-emerald-700 shadow transition-all">Algarrobo</button>
+                    <button onclick="showProtocol('coscoja')" id="btn-coscoja"
+                        class="px-4 py-1 rounded-md text-sm font-bold text-slate-500 hover:text-emerald-700 transition-all">Coscoja</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-200">
+
+                <!-- ALGARROBO -->
+                <div id="protocol-algarrobo" class="p-8 animate-fade-in">
+                    <div class="flex items-center mb-6 text-amber-700">
+                        <span class="text-4xl mr-4">🟤</span>
+                        <div>
+                            <h4 class="text-2xl font-bold">Algarrobo (Piel Dura)</h4>
+                            <p class="text-sm opacity-80">Necesita ayuda para beber agua.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <div>
+                            <h5 class="font-bold text-slate-800 mb-3 flex items-center"><span
+                                    class="step-number mr-3">1</span>Pre-Tratamiento (Escarificación)</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="bg-red-50 p-4 rounded-lg border border-red-100">
+                                    <h6 class="font-bold text-red-800 mb-2">🔥 Opción A: Agua Caliente (Rápida)</h6>
+                                    <ul class="text-sm text-slate-700 space-y-2 list-disc list-inside">
+                                        <li>Hierve agua y <strong>APAGA EL FUEGO</strong>.</li>
+                                        <li>Echa las semillas al agua caliente (fuera del fuego).</li>
+                                        <li>Déjalas enfriar dentro del agua (12-24h).</li>
+                                    </ul>
+                                    <a href="https://www.youtube.com/watch?v=Y8W-FFRy_Ts" target="_blank"
+                                        class="mt-3 inline-flex items-center text-xs font-bold text-red-600 hover:underline">
+                                        ▶️ Ver vídeo tutorial
+                                    </a>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                                    <h6 class="font-bold text-slate-700 mb-2">🛠️ Opción B: Lija (Manual)</h6>
+                                    <ul class="text-sm text-slate-600 space-y-2 list-disc list-inside">
+                                        <li>Lija cada semilla hasta perder el brillo.</li>
+                                        <li>Mételas en agua del grifo 24h.</li>
+                                        <li>Usa solo las que se hinchen.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div>
+                            <h5 class="font-bold text-slate-800 mb-3 flex items-center"><span
+                                    class="step-number mr-3">2</span>La "Cama" (Pregerminación)</h5>
+                            <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
+                                <p class="text-sm text-blue-900 mb-2">
+                                    El viernes tarde, saca las semillas hinchadas del agua y ponlas en:
+                                </p>
+                                <ul class="text-sm space-y-2 list-none ml-2">
+                                    <li class="flex items-center">📦 Tupper hermético.</li>
+                                    <li class="flex items-center">🧻 Papel de cocina húmedo (que no chorree).</li>
+                                    <li class="flex items-center">🌡️ Temperatura ambiente (dentro de casa).</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div>
+                            <h5 class="font-bold text-slate-800 mb-3 flex items-center"><span
+                                    class="step-number mr-3">3</span>Almacenamiento y Transporte</h5>
+                            <div class="bg-emerald-50 p-5 rounded-lg border-l-4 border-emerald-500">
+                                <p class="text-sm text-emerald-900 font-semibold">
+                                    ⚠️ ¡No abras el tupper hasta sembrar!
+                                </p>
+                                <p class="text-xs text-emerald-800 mt-1">
+                                    Lleva el tupper cerrado en la mochila. Si las semillas tocan el aire seco o el sol,
+                                    la pregerminación se estropea en minutos.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COSCOJA -->
+                <div id="protocol-coscoja" class="p-8 hidden animate-fade-in">
+                    <div class="flex items-center mb-6 text-emerald-700">
+                        <span class="text-4xl mr-4">🟢</span>
+                        <div>
+                            <h4 class="text-2xl font-bold">Coscoja (Delicada)</h4>
+                            <p class="text-sm opacity-80">No soporta secarse. Mantener siempre húmeda.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-8">
+                        <!-- Step 1 -->
+                        <div>
+                            <h5 class="font-bold text-slate-800 mb-3 flex items-center"><span
+                                    class="step-number mr-3">1</span>El Baño (Viernes)</h5>
+                            <div class="bg-slate-50 p-4 rounded-lg border border-slate-200">
+                                <p class="text-sm text-slate-600">Sumerge las bellotas en agua durante 24h.</p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div>
+                            <h5 class="font-bold text-slate-800 mb-3 flex items-center"><span
+                                    class="step-number mr-3">2</span>Test de Flotación</h5>
+                            <div class="flex space-x-4">
+                                <div class="flex-1 bg-red-50 p-4 rounded-lg text-center border border-red-100">
+                                    <span class="text-2xl">🌊</span>
+                                    <p class="font-bold text-red-800 text-sm mt-2">¿Flota?</p>
+                                    <p class="text-xs text-red-600">Descartar (Seca/Bicho)</p>
+                                </div>
+                                <div class="flex-1 bg-emerald-100 p-4 rounded-lg text-center border border-emerald-300">
+                                    <span class="text-2xl">⚓</span>
+                                    <p class="font-bold text-emerald-900 text-sm mt-2">¿Se hunde?</p>
+                                    <p class="text-xs text-emerald-700">¡Sembrar! (Viva)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div>
+                            <h5 class="font-bold text-slate-800 mb-3 flex items-center"><span
+                                    class="step-number mr-3">3</span>La "Cama" y Transporte</h5>
+                            <div class="bg-blue-50 p-5 rounded-lg border border-blue-100">
+                                <p class="text-sm text-blue-900">
+                                    Igual que el algarrobo: Tupper cerrado con papel o tierra húmeda hasta el momento
+                                    exacto de ponerla en el suelo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: THE SOIL -->
+        <section class="mb-16">
+            <div class="flex items-center mb-6">
+                <span class="text-3xl mr-3">🌍</span>
+                <h3 class="text-2xl font-bold text-slate-800">Nuestro Suelo</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="card bg-slate-50">
+                    <h4 class="font-bold text-slate-700 mb-2">Limoso-Arcilloso</h4>
+                    <p class="text-sm text-slate-600 mb-4">
+                        Nuestro suelo es como una esponja densa. Retiene muy bien el agua, pero tarda en tragarla. Con
+                        los 50mm de lluvia, el agua ha bajado unos <strong>20-25 cm</strong>.
+                    </p>
+                    <div class="chart-container" style="height: 200px;">
+                        <canvas id="soilChart"></canvas>
+                    </div>
+                </div>
+                <div class="flex flex-col justify-center">
+                    <div class="bg-emerald-100 p-6 rounded-lg border-l-4 border-emerald-500 mb-4">
+                        <h5 class="font-bold text-emerald-900 mb-1">Dato Clave</h5>
+                        <p class="text-sm text-emerald-800">
+                            La humedad está concentrada "arriba". No siembres muy profundo (máx 3cm) o la semilla
+                            gastará toda su energía intentando salir.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: FIELD STRATEGY (UPDATED) -->
+        <section class="mb-12">
+            <div class="flex items-center mb-6">
+                <span class="text-3xl mr-3">📍</span>
+                <h3 class="text-2xl font-bold text-slate-800">¿Dónde Siembro?</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+                <!-- Nodriza Viva -->
+                <div class="card border-t-4 border-green-500">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">🌿 Nodriza Viva</h4>
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wide mb-3">Arbustos Verdes</p>
+                    <p class="text-sm text-slate-600 mb-2">Busca la protección de sus ramas.</p>
+                    <div class="bg-slate-100 p-2 rounded text-xs font-bold text-slate-700">
+                        🎯 Orientación: Norte y Este (Sombra de tarde)
+                    </div>
+                </div>
+
+                <!-- Nodriza Muerta -->
+                <div class="card border-t-4 border-amber-600">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">🍂 Nodriza Muerta</h4>
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wide mb-3">Ramas Secas / Troncos</p>
+                    <p class="text-sm text-slate-600 mb-2">Excelente jaula contra conejos/jabalíes.</p>
+                    <div class="bg-slate-100 p-2 rounded text-xs font-bold text-slate-700">
+                        🎯 Zona: En el centro de la maraña (Usa tubo si no llegas)
+                    </div>
+                </div>
+
+                <!-- Alcorque -->
+                <div class="card border-t-4 border-blue-500">
+                    <h4 class="font-bold text-lg text-slate-800 mb-2">💧 Alcorque</h4>
+                    <p class="text-xs text-slate-500 uppercase font-bold tracking-wide mb-3">Estructuras de Tierra</p>
+                    <p class="text-sm text-slate-600 mb-2">Donde se acumula el agua.</p>
+                    <div class="bg-slate-100 p-2 rounded text-xs font-bold text-slate-700">
+                        🎯 Zona: En el LLANO (Fondo). <span class="text-red-500">NO en el talud.</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <footer class="text-center py-8 text-slate-400 text-xs">
+            <p>Generado para ARBA Elx | Proyecto Semillistas</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- DATA ---
+        function wrapLabels(label, maxLen = 15) {
+            if (label.length <= maxLen) return label;
+            return label.split(' '); // Simple split for mobile
+        }
+
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } }
+        };
+
+        // Germination Chart
+        const germCtx = document.getElementById('germinationChart').getContext('2d');
+        new Chart(germCtx, {
+            type: 'line',
+            data: {
+                labels: ['0h', '6h', '12h', '18h', '24h', '30h'],
+                datasets: [{
+                    label: 'Actividad',
+                    data: [10, 30, 45, 60, 90, 100], // Spike at 24h (Root out)
+                    borderColor: '#059669',
+                    backgroundColor: 'rgba(5, 150, 105, 0.1)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: ['#cbd5e1', '#cbd5e1', '#cbd5e1', '#059669', '#ef4444', '#ef4444'],
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: { display: false },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+
+        // Soil Chart
+        const soilCtx = document.getElementById('soilChart').getContext('2d');
+        new Chart(soilCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Arenoso', 'Franco', 'Limoso-Arcilloso'],
+                datasets: [{
+                    label: 'Profundidad (cm)',
+                    data: [50, 35, 22],
+                    backgroundColor: ['#cbd5e1', '#cbd5e1', '#059669'],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                ...commonOptions,
+                indexAxis: 'y',
+                scales: { x: { beginAtZero: true } }
+            }
+        });
+
+        // Toggle Logic
+        function showProtocol(type) {
+            const alg = document.getElementById('protocol-algarrobo');
+            const cos = document.getElementById('protocol-coscoja');
+            const btnAlg = document.getElementById('btn-algarrobo');
+            const btnCos = document.getElementById('btn-coscoja');
+
+            if (type === 'algarrobo') {
+                alg.classList.remove('hidden');
+                cos.classList.add('hidden');
+                btnAlg.classList.replace('text-slate-500', 'text-emerald-700');
+                btnAlg.classList.add('bg-white', 'shadow');
+                btnCos.classList.replace('text-emerald-700', 'text-slate-500');
+                btnCos.classList.remove('bg-white', 'shadow');
+            } else {
+                cos.classList.remove('hidden');
+                alg.classList.add('hidden');
+                btnCos.classList.replace('text-slate-500', 'text-emerald-700');
+                btnCos.classList.add('bg-white', 'shadow');
+                btnAlg.classList.replace('text-emerald-700', 'text-slate-500');
+                btnAlg.classList.remove('bg-white', 'shadow');
+            }
+        }
+    </script>
+</body>
+
+</html>
